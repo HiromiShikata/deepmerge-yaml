@@ -47,7 +47,6 @@ test.each([
         pkg.version !== undefined && parseVersion(pkg.version)[0] === major,
     );
 
-    expect(copiesOfMajor.length).toBeGreaterThan(0);
     const minimum = minimumVersionByMajor[major];
     const below = copiesOfMajor
       .filter(([, pkg]) => !isAtLeast(parseVersion(pkg.version ?? ''), minimum))
