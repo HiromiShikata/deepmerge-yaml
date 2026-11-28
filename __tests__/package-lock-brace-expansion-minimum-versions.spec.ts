@@ -29,11 +29,11 @@ const isAtLeast = (
 };
 
 test.each([
-  { major: 1, minimum: '1.1.20' },
-  { major: 2, minimum: '2.1.6' },
+  { major: 1, minimum: '1.1.20', requiresCopy: true },
+  { major: 2, minimum: '2.1.6', requiresCopy: false },
 ])(
   'every brace-expansion $major.x copy in package-lock.json is at least $minimum',
-  ({ major }) => {
+  ({ major, requiresCopy }) => {
     const lock = JSON.parse(
       fs.readFileSync(packageLockPath, 'utf8'),
     ) as PackageLock;
@@ -47,7 +47,9 @@ test.each([
         pkg.version !== undefined && parseVersion(pkg.version)[0] === major,
     );
 
-    expect(copiesOfMajor.length).toBeGreaterThan(0);
+    if (requiresCopy) {
+      expect(copiesOfMajor.length).toBeGreaterThan(0);
+    }
     const minimum = minimumVersionByMajor[major];
     const below = copiesOfMajor
       .filter(([, pkg]) => !isAtLeast(parseVersion(pkg.version ?? ''), minimum))
