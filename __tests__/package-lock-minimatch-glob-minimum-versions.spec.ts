@@ -30,6 +30,12 @@ test.each([
     advisory: 'GHSA-g3hv-75wg-m249',
   },
   {
+    packageName: 'minimatch',
+    vulnerableFrom: '11.0.8',
+    patchedFrom: '11.0.10',
+    advisory: 'GHSA-3924-r96c-gp9w',
+  },
+  {
     packageName: 'glob',
     vulnerableFrom: '9.0.0',
     patchedFrom: '14.0.2',
