@@ -26,6 +26,12 @@ test('rejects alias expansion beyond one million nodes', () => {
   );
 });
 
+test('rejects recursive aliases', () => {
+  expect(() => deepmergeYaml('a: &x [*x]', '{}')).toThrow(
+    /alias.*1000000|1000000.*alias/i,
+  );
+});
+
 test('preserves output for small alias and plain YAML inputs', () => {
   const sharedMappingInput = `defaults: &defaults
   enabled: true
