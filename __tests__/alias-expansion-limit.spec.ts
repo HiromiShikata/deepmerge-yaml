@@ -22,7 +22,7 @@ test('rejects alias expansion beyond one million nodes', () => {
   const input = createAliasChain(2, 1000);
 
   expect(() => deepmergeYaml(input, '{}')).toThrow(
-    expect.stringMatching(/alias.*1000000|1000000.*alias/i),
+    /alias.*1000000|1000000.*alias/i,
   );
 });
 
