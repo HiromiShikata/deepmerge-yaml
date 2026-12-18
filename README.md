@@ -2,6 +2,12 @@
 
 deep merge yaml files
 
+## Alias expansion limit
+
+`deepmergeYaml` throws an `Error` when the expanded node count of either input exceeds 1,000,000.
+Each alias occurrence counts as a full copy of its target, so the limit also applies to an input with no aliases if it is that large.
+A recursive alias also throws an `Error`.
+
 ## Install
 
 ```sh
