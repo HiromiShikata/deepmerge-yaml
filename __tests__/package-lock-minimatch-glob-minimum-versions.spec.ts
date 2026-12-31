@@ -41,6 +41,18 @@ test.each([
     patchedFrom: '14.0.2',
     advisory: 'GHSA-3g3m-2fjr-6pw4',
   },
+  {
+    packageName: 'minimatch',
+    vulnerableFrom: '11.0.3',
+    patchedFrom: '11.0.12',
+    advisory: 'GHSA-49wm-jrhm-7jr8',
+  },
+  {
+    packageName: 'glob',
+    vulnerableFrom: '10.4.0',
+    patchedFrom: '15.0.5',
+    advisory: 'GHSA-ph72-6qx5-m2gq',
+  },
 ])(
   'no $packageName copy in package-lock.json is in the $advisory vulnerable range outside the bundled npm package',
   ({ packageName, vulnerableFrom, patchedFrom }) => {
