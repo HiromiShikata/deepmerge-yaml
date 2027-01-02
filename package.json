@@ -91,9 +91,9 @@
     "typescript": "6.0.3"
   },
   "overrides": {
-    "glob": "^15.0.10",
+    "glob": "^15.0.15",
     "test-exclude": {
-      "minimatch": "^11.0.22"
+      "minimatch": "^11.0.27"
     }
   }
 }
